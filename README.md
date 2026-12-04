@@ -25,6 +25,12 @@ The JSON report records the title, description, language, canonical declarations
 | Structured data | Relevant, visible and accurate page facts | Validate actual markup; script count alone is not validation. |
 | Measurement | Query, platform, date, cited source, observed answer | Record repeatable observations instead of promises of placement. |
 
+## Additional audit worksheets
+
+- [AI citation and search visibility audit worksheet](ai-citation-audit-worksheet.md): record query, platform, actual citation URL, identity match, index evidence and comparable observations. Includes a CSV-ready header.
+- [Sitemap release checklist](sitemap-release-checklist.md): review and verify public canonical URLs before and after a release.
+- [Published professional resource hub](https://nataqali5-creator.github.io/): practical guides, audit scoping worksheet and documented case-study method.
+
 ## Limitations
 
 This tool reads a local file. It does not fetch websites, execute scripts, inspect HTTP headers, evaluate robots.txt, validate structured data, check indexing, or predict AI citations. A missing canonical or multiple H1 elements is not automatically a ranking issue. Confirm important findings with appropriate search engine tools. Keep private or customer data out of public reports.
