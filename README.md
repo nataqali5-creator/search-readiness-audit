@@ -29,6 +29,8 @@ The JSON report records the title, description, language, canonical declarations
 
 - [AI citation and search visibility audit worksheet](ai-citation-audit-worksheet.md): record query, platform, actual citation URL, identity match, index evidence and comparable observations. Includes a CSV-ready header.
 - [Sitemap release checklist](sitemap-release-checklist.md): review and verify public canonical URLs before and after a release.
+- [AI citation evidence log (web version)](https://nataqali5-creator.github.io/ai-search-evidence-log-template.html): a short source-verification and entity-match workflow.
+- [Google AI Overviews readiness checklist](https://nataqali5-creator.github.io/google-ai-overviews-readiness-checklist.html): a companion editorial and technical checklist grounded in Google Search documentation.
 - [Published professional resource hub](https://nataqali5-creator.github.io/): practical guides, audit scoping worksheet and documented case-study method.
 
 ## Limitations
