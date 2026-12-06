@@ -12,7 +12,30 @@ An offline HTML inspection utility and manual worksheet for SEO, answer engine o
 python audit.py page.html
 ```
 
-The JSON report records the title, description, language, canonical declarations, robots directives, headings, links, and count of JSON-LD scripts. Review flags are prompts for investigation, not errors by themselves.
+The JSON report records the title, description, language, canonical declarations, robots directives, headings, links, and JSON-LD script observations. Review flags are prompts for investigation, not errors by themselves.
+
+## Verify canonical declarations, structured-data syntax and exact links
+
+The optional arguments add evidence for the exact public page represented by the saved HTML and one or more specific target URLs:
+
+```sh
+python audit.py page.html --page-url https://example.org/about/ --target-url https://example.org/profile/
+```
+
+- `canonical_observations` records the declared href, its resolved HTTP(S) URL and whether that string matches the supplied page URL. A different canonical can be intentional; this is not the Google-selected canonical.
+- `json_ld_observations` identifies JSON parsing failures, including unclosed scripts, and lists literal declared `@type` strings, including nested objects. Successful parsing is not full JSON-LD or Schema.org validation.
+- `target_link_observations` gives the exact matching anchor href, resolved destination and actual `rel` attribute in the saved markup. A missing attribute is `null`, an explicitly empty attribute is `""`, and values such as `nofollow ugc` are preserved. The tool never labels absence of nofollow as a guaranteed ranking signal.
+- Relative hrefs are resolved using the supplied page URL and first HTML base href when usable; target matching compares the resolved URL string rather than guessing that different slashes, queries or fragments refer to the same target. No redirect is followed.
+
+Example (hypothetical): a saved page contains `<a href="/profile/" rel="ugc nofollow">Profile</a>`. With the command above the report returns one match with rel tokens `nofollow` and `ugc`; a link to `/profile` does not match. Keep the actual report with the observation date and collection method.
+
+Run the included regression tests:
+
+```sh
+python -m unittest -v
+```
+
+Primary references: [Google canonical declarations](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), [outbound link qualification](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links), [structured data overview](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data).
 
 ## Manual audit worksheet
 
@@ -31,11 +54,12 @@ The JSON report records the title, description, language, canonical declarations
 - [Sitemap release checklist](sitemap-release-checklist.md): review and verify public canonical URLs before and after a release.
 - [AI citation evidence log (web version)](https://nataqali5-creator.github.io/ai-search-evidence-log-template.html): a short source-verification and entity-match workflow.
 - [Google AI Overviews readiness checklist](https://nataqali5-creator.github.io/google-ai-overviews-readiness-checklist.html): a companion editorial and technical checklist grounded in Google Search documentation.
+- [Sample audit report with observed findings and acceptance checks](https://nataqali5-creator.github.io/seo-aeo-geo-audit-brief.html#sample-audit-report).
 - [Published professional resource hub](https://nataqali5-creator.github.io/): practical guides, audit scoping worksheet and documented case-study method.
 
 ## Limitations
 
-This tool reads a local file. It does not fetch websites, execute scripts, inspect HTTP headers, evaluate robots.txt, validate structured data, check indexing, or predict AI citations. A missing canonical or multiple H1 elements is not automatically a ranking issue. Confirm important findings with appropriate search engine tools. Keep private or customer data out of public reports.
+This tool reads a local file. It does not fetch websites, execute scripts, inspect HTTP headers, evaluate robots.txt, fully validate structured data or model browser HTML error recovery, check indexing, resolve redirects, or predict AI citations. A saved source file can differ from the live rendered page; inspect both where relevant. Supply only public, non-sensitive URLs. A missing canonical or multiple H1 elements is not automatically a ranking issue. Confirm important findings with appropriate search engine tools. Keep private or customer data out of public reports.
 
 ## Maintainer
 
