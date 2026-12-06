@@ -4,7 +4,24 @@ Maintained by **Nataq Ali — SEO, AEO & GEO Specialist**. This is a self-publis
 
 Use this companion to `audit.py` before releasing a sitemap. It reports exact URL differences between a local XML URL set and a text manifest of canonical URLs that the team expects to publish. It deliberately does not normalize slashes, case, parameters or schemes: those differences may be the issue.
 
-## Quick use
+## Run the static-site release verifier
+
+For a static site with a saved directory tree and URL-set sitemap, the included [`site_release.py`](site_release.py) checks the local release without fetching any website:
+
+```sh
+python site_release.py snapshot/ snapshot/sitemap.xml --base-url https://example.org/
+python site_release.py snapshot/ snapshot/sitemap.xml --base-url https://example.org/ --author-id 'https://example.org/#person'
+```
+
+The base URL must be an HTTP(S) origin ending in a slash. The snapshot must match the intended URL paths, such as `index.html`, `guide.html`, and `section/index.html` for `/section/`. Use a trusted local URL-set XML file; sitemap indexes require checking each child set separately. The optional author option checks literal Article author or ProfilePage mainEntity IDs, not full schema validity.
+
+The JSON report separates structural findings (duplicate or unsupported sitemap URLs, missing HTML, exact canonical mismatches, index exclusion directives, JSON-LD syntax problems, missing fragments, and pages unreachable from the homepage) from same-origin destinations outside the sitemap that require review. An unlisted PDF or other intentionally unindexed resource is not automatically a broken link. Exit code 1 indicates structural findings; 0 means none were found by these checks.
+
+On 6 December 2026, a local snapshot of the [author's public professional resource hub](https://nataqali5-creator.github.io/) returned **9 sitemap URLs, 9 HTML pages checked, 9 reachable from the homepage, and no structural findings**. This is an offline, self-published release observation, not evidence that all nine URLs are indexed. A public fetch, robots.txt, search-engine indexed record and AI citation remain separate checks.
+
+Run the complete included regression suite with `python -m unittest -v`. Do not use this checker on untrusted local files or as a browser or search-engine substitute.
+
+## Quick use — compare the expected URL manifest
 
 1. Save the intended public canonical URLs (one per line) in `expected.txt`. Avoid private URLs or query strings containing sensitive information.
 2. Save the sitemap as `sitemap.xml`. For a sitemap index, obtain the individual child sitemaps separately.
