@@ -50,6 +50,7 @@ Primary references: [Google canonical declarations](https://developers.google.co
 
 ## Additional audit worksheets
 
+- [Author profile link audit](author-profile-link-audit.md) shows how a correct footer link can mask a broken byline. Includes a small HTML example and a before-and-after check.
 - [AI citation and search visibility audit worksheet](ai-citation-audit-worksheet.md): record query, platform, actual citation URL, identity match, index evidence and comparable observations. Includes a CSV-ready header.
 - [Sitemap release checklist](sitemap-release-checklist.md): review public canonical URLs and use the [static-site release verifier](site_release.py) to test a trusted local HTML/XML snapshot for exact canonicals, indexing directives, unreachable pages, internal fragments and optional author IDs.
 - [AI citation evidence log (web version)](https://nataqali5-creator.github.io/ai-search-evidence-log-template.html): a short source-verification and entity-match workflow.
