@@ -50,6 +50,8 @@ Primary references: [Google canonical declarations](https://developers.google.co
 
 ## Additional audit worksheets
 
+- [Search intent and landing page map](search-intent-page-map.md) includes four customer tasks, a five-minute review and a CSV header.
+
 - [How can overall CTR fall when every query improves?](query-mix-audit.md)
 - [Does an AI citation support the exact answer?](citation-destination-review.md)
 - [Author profile link audit](author-profile-link-audit.md) shows how a correct footer link can mask a broken byline. Includes a small HTML example and a before-and-after check.
