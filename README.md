@@ -66,6 +66,10 @@ Primary references: [Google canonical declarations](https://developers.google.co
 
 This tool reads a local file. It does not fetch websites, execute scripts, inspect HTTP headers, evaluate robots.txt, fully validate structured data or model browser HTML error recovery, check indexing, resolve redirects, or predict AI citations. A saved source file can differ from the live rendered page; inspect both where relevant. Supply only public, non-sensitive URLs. A missing canonical or multiple H1 elements is not automatically a ranking issue. Confirm important findings with appropriate search engine tools. Keep private or customer data out of public reports.
 
+## Check product answers and their evidence
+
+[View the Python notebook](product-answer-evaluation.ipynb) or [open it in Google Colab](https://colab.research.google.com/github/nataqali5-creator/search-readiness-audit/blob/main/product-answer-evaluation.ipynb). Run the cells to score 12 fictional questions in English and Roman Urdu. Replace the demo responses with your own to see when an answer has the right price but quotes the wrong product variant. The notebook includes the test data and uses only standard Python.
+
 ## Maintainer
 
 Professional context: [Nataq Ali — SEO, AEO & GEO Specialist](https://www.linkedin.com/in/nataq-ali-seo/).
